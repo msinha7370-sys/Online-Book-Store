@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Book Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiZi7LawGUErrBGppFEVYONMln6EGyaOBBVw&s" alt="Book Store Logo" class="logo">
+        <div class="title-container">
+            <h1>DRONACHARYA GROUP OF INSTITUTION</h1>
+            <span class="header-subtitle">BY MAYANK SINHA</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> HOME</a></li>
+            <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> LOGIN</a></li>
+            <li><a href="registration.html"><i class="fa-solid fa-user-plus"></i> REGISTRATION</a></li>
+            <li><a href="catalogue.html"><i class="fa-solid fa-book-open"></i> CATALOGUE</a></li>
+            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> CART</a></li>
+        </ul>
+    </nav>
+
+    <div class="login-container">
+        <form class="login-form">
+            <h2>Login</h2>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required autocomplete="username">
+            <div class="error-message"></div>
+            
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+                <i class="fa-solid fa-eye" id="togglePassword"></i>
+            </div>
+            <div class="error-message" data-for="password"></div>
+            
+            <div class="forgot-password">
+                <a href="#">Forgot Password?</a>
+            </div>
+            
+            <button type="submit" class="btn">Login</button>
+            <p class="login-link">Don't have an account? <a href="registration.html">Register</a></p>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Book Store. All Rights Reserved.</p>
+        <p class="powered-by">Powered by Mayank Sinha</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.querySelector('.login-form');
+            const username = document.getElementById('username');
+            const password = document.getElementById('password');
+            const togglePassword = document.getElementById('togglePassword');
+
+            const showError = (input, message) => {
+                let errorDisplay = input.nextElementSibling;
+                if (input.id === 'password') {
+                    errorDisplay = document.querySelector('.error-message[data-for="password"]');
+                }
+                input.classList.add('invalid');
+                errorDisplay.textContent = message;
+            };
+
+            const showSuccess = (input) => {
+                let errorDisplay = input.nextElementSibling;
+                if (input.id === 'password') {
+                    errorDisplay = document.querySelector('.error-message[data-for="password"]');
+                }
+                input.classList.remove('invalid');
+                errorDisplay.textContent = '';
+            };
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+                if (username.value.trim() === '') { showError(username, 'Username is required'); isValid = false; } else { showSuccess(username); }
+                if (password.value.trim() === '') { showError(password, 'Password is required'); isValid = false; } else { showSuccess(password); }
+
+                if (isValid) {
+                    alert('Login successful!');
+                    window.location.href = 'index.html';
+                }
+            });
+
+            togglePassword.addEventListener('click', function () {
+                const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                password.setAttribute('type', type);
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        });
+    </script>
+</body>
+</html>

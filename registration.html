@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - Book Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiZi7LawGUErrBGppFEVYONMln6EGyaOBBVw&s" alt="Book Store Logo" class="logo">
+        <div class="title-container">
+            <h1>DRONACHARYA GROUP OF INSTITUTION</h1>
+            <span class="header-subtitle">BY MAYANK SINHA</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> HOME</a></li>
+            <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> LOGIN</a></li>
+            <li><a href="registration.html"><i class="fa-solid fa-user-plus"></i> REGISTRATION</a></li>
+            <li><a href="catalogue.html"><i class="fa-solid fa-book-open"></i> CATALOGUE</a></li>
+            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> CART</a></li>
+        </ul>
+    </nav>
+
+    <div class="registration-container">
+        <form class="registration-form">
+            <h2>Create Account</h2>
+            
+            <label for="fullname">Full Name<span class="required-star">*</span></label>
+            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+            <div class="error-message"></div>
+
+            <label for="email">Email<span class="required-star">*</span></label>
+            <input type="email" id="email" name="email" placeholder="e.g., yourname@example.com" required>
+            <div class="error-message"></div>
+            
+            <label for="username">Username<span class="required-star">*</span></label>
+            <input type="text" id="username" name="username" placeholder="Choose a unique username" required>
+            <div class="error-message"></div>
+            
+            <label for="password">Password<span class="required-star">*</span></label>
+            <div class="password-wrapper">
+                <input type="password" id="password" name="password" placeholder="8+ characters" required>
+                <i class="fa-solid fa-eye" id="togglePassword"></i>
+            </div>
+            <div class="error-message" data-for="password"></div>
+            <div class="password-strength">
+                <div class="strength-bar"></div>
+                <span class="strength-text"></span>
+            </div>
+
+            <label>Gender<span class="required-star">*</span></label>
+            <div class="gender-options">
+                <input type="radio" id="male" name="gender" value="male" required> <label for="male">Male</label>
+                <input type="radio" id="female" name="gender" value="female"> <label for="female">Female</label>
+                <input type="radio" id="other" name="gender" value="other"> <label for="other">Other</label>
+            </div>
+            <div class="error-message"></div>
+
+            <label for="address">Address<span class="required-star">*</span></label>
+            <textarea id="address" name="address" rows="3" placeholder="Enter your full address" required></textarea>
+            <div class="error-message"></div>
+
+            <label for="mobile">Mobile Number<span class="required-star">*</span></label>
+            <input type="tel" id="mobile" name="mobile" placeholder="Enter your 10-digit mobile number" required>
+            <div class="error-message"></div>
+            
+            <button type="submit" class="btn">Register</button>
+            <p class="login-link">Already registered? <a href="login.html">Login</a></p>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Book Store. All Rights Reserved.</p>
+        <p class="powered-by">Powered by Mayank Sinha</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.querySelector('.registration-form');
+            const fullname = document.getElementById('fullname');
+            const email = document.getElementById('email');
+            const username = document.getElementById('username');
+            const password = document.getElementById('password');
+            const genderContainer = document.querySelector('.gender-options');
+            const address = document.getElementById('address');
+            const mobile = document.getElementById('mobile');
+
+            const showError = (input, message) => {
+                const formControl = input.parentElement;
+                let errorDisplay = input.nextElementSibling;
+                if (input.id === 'password') {
+                    errorDisplay = document.querySelector('.error-message[data-for="password"]');
+                }
+                input.classList.add('invalid');
+                errorDisplay.textContent = message;
+            };
+
+            const showSuccess = (input) => {
+                let errorDisplay = input.nextElementSibling;
+                if (input.id === 'password') {
+                    errorDisplay = document.querySelector('.error-message[data-for="password"]');
+                }
+                input.classList.remove('invalid');
+                errorDisplay.textContent = '';
+            };
+
+            const checkPasswordStrength = (passwordValue) => {
+                const strength = { score: 0, text: '', class: '' };
+                if (!passwordValue) {
+                    return strength;
+                }
+
+                // Add points for different criteria
+                if (passwordValue.length >= 8) strength.score++;
+                if (passwordValue.length >= 12) strength.score++;
+                if (/[a-z]/.test(passwordValue)) strength.score++;
+                if (/[A-Z]/.test(passwordValue)) strength.score++;
+                if (/[0-9]/.test(passwordValue)) strength.score++;
+                if (/[^a-zA-Z0-9]/.test(passwordValue)) strength.score++;
+
+                // Determine strength text and class based on score
+                if (strength.score < 3) {
+                    strength.text = 'Weak';
+                    strength.class = 'weak';
+                } else if (strength.score < 5) {
+                    strength.text = 'Medium';
+                    strength.class = 'medium';
+                } else {
+                    strength.text = 'Strong';
+                    strength.class = 'strong';
+                }
+                return strength;
+            };
+
+            const updateStrengthIndicator = (strength) => {
+                document.querySelector('.strength-text').textContent = strength.text;
+                document.querySelector('.strength-bar').className = `strength-bar ${strength.class}`;
+            };
+
+            const validateForm = () => {
+                let isValid = true;
+
+                if (fullname.value.trim() === '') { showError(fullname, 'Full name is required'); isValid = false; } else { showSuccess(fullname); }
+                if (email.value.trim() === '') { showError(email, 'Email is required'); isValid = false; } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) { showError(email, 'Email is not valid'); isValid = false; } else { showSuccess(email); }
+                if (username.value.trim() === '') { showError(username, 'Username is required'); isValid = false; } else { showSuccess(username); }
+                if (password.value.trim() === '') { showError(password, 'Password is required'); isValid = false; } else if (password.value.length < 8) { showError(password, 'Password must be at least 8 characters'); isValid = false; } else { showSuccess(password); }
+                if (address.value.trim() === '') { showError(address, 'Address is required'); isValid = false; } else { showSuccess(address); }
+                if (mobile.value.trim() === '') { showError(mobile, 'Mobile number is required'); isValid = false; } else if (!/^\d{10}$/.test(mobile.value)) { showError(mobile, 'Mobile number must be 10 digits'); isValid = false; } else { showSuccess(mobile); }
+                
+                const genderChecked = document.querySelector('input[name="gender"]:checked');
+                const genderError = genderContainer.nextElementSibling;
+                if (!genderChecked) {
+                    genderError.textContent = 'Please select a gender';
+                    isValid = false;
+                } else {
+                    genderError.textContent = '';
+                }
+
+                return isValid;
+            };
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (validateForm()) {
+                    alert('Registration successful! You can now log in.');
+                    window.location.href = 'login.html'; // Redirect to login page
+                }
+            });
+
+            // Add real-time validation and strength check
+            [fullname, email, username, password, address, mobile].forEach(input => {
+                input.addEventListener('input', validateForm);
+            });
+            genderContainer.addEventListener('change', validateForm);
+
+            password.addEventListener('input', () => {
+                const strength = checkPasswordStrength(password.value);
+                updateStrengthIndicator(strength);
+            });
+
+            const togglePassword = document.getElementById('togglePassword');
+            togglePassword.addEventListener('click', function () {
+                // toggle the type attribute
+                const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                password.setAttribute('type', type);
+                
+                // toggle the icon
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        });
+    </script>
+</body>
+</html>

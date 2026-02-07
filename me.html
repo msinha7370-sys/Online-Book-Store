@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanical Engineering Books - Book Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiZi7LawGUErrBGppFEVYONMln6EGyaOBBVw&s" alt="Book Store Logo" class="logo">
+        <div class="title-container">
+            <h1>DRONACHARYA GROUP OF INSTITUTION</h1>
+            <span class="header-subtitle">BY MAYANK SINHA</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> HOME</a></li>
+            <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> LOGIN</a></li>
+            <li><a href="registration.html"><i class="fa-solid fa-user-plus"></i> REGISTRATION</a></li>
+            <li><a href="catalogue.html"><i class="fa-solid fa-book-open"></i> CATALOGUE</a></li>
+            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> CART <span id="cart-count">0</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="page-container">
+        <main class="main-content">
+            <h2>Mechanical Engineering Books</h2>
+            <table class="book-catalogue-table">
+                <thead>
+                    <tr>
+                        <th>Sr.No.</th>
+                        <th>Book Image</th>
+                        <th>Book Name</th>
+                        <th>Book Price</th>
+                        <th>Add to Cart</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><img src="https://m.media-amazon.com/images/I/413YWYDWKCL._AC_UF1000,1000_QL80_.jpg" alt="Engineering Mechanics: Statics" class="catalogue-book-img"></td>
+                        <td>Engineering Mechanics: Statics</td>
+                        <td>₹2,999</td>
+                        <td><button class="btn">Add to Cart</button></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTxoUjUvRZwjSnGds0lCAvjP1N58P6r59iEsvi33e4rM3XLviYrzBhSMr6kSIduwvMPEtBLsQnJM_WIICp308ncvfuyh4iDx-UXSxmBZuHadny1XD7ZSXWm7g" alt="Thermodynamics: An Engineering Approach" class="catalogue-book-img"></td>
+                        <td>Thermodynamics: An Engineering Approach</td>
+                        <td>₹1,599</td>
+                        <td><button class="btn">Add to Cart</button></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><img src="https://m.media-amazon.com/images/I/61HA5PdUtUL.jpg" alt="Shigley's Mechanical Engineering Design" class="catalogue-book-img"></td>
+                        <td>Shigley's Mechanical Engineering Design</td>
+                        <td>₹2,499</td>
+                        <td><button class="btn">Add to Cart</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Book Store. All Rights Reserved.</p>
+        <p class="powered-by">Powered by Mayank Sinha</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartCount = document.getElementById('cart-count');
+
+            const updateCartCounter = () => {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                cartCount.textContent = cart.length;
+            };
+
+            const addToCartButtons = document.querySelectorAll('.btn');
+
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const button = event.target;
+                    const tableRow = button.closest('tr');
+
+                    const bookImage = tableRow.querySelector('.catalogue-book-img').src;
+                    const bookName = tableRow.children[2].textContent;
+                    const bookPrice = tableRow.children[3].textContent;
+
+                    const book = {
+                        image: bookImage,
+                        name: bookName,
+                        price: bookPrice
+                    };
+
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    cart.push(book);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+
+                    updateCartCounter();
+                    alert(`"${bookName}" has been added to your cart.`);
+                });
+            });
+
+            updateCartCounter(); // Initial count on page load
+        });
+    </script>
+</body>
+</html>
