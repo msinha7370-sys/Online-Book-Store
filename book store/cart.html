@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Book Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiZi7LawGUErrBGppFEVYONMln6EGyaOBBVw&s" alt="Book Store Logo" class="logo">
+        <div class="title-container">
+            <h1>DRONACHARYA GROUP OF INSTITUTION</h1>
+            <span class="header-subtitle">BY MAYANK SINHA</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> HOME</a></li>
+            <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> LOGIN</a></li>
+            <li><a href="registration.html"><i class="fa-solid fa-user-plus"></i> REGISTRATION</a></li>
+            <li><a href="catalogue.html"><i class="fa-solid fa-book-open"></i> CATALOGUE</a></li>
+            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> CART <span id="cart-count">0</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="page-container">
+        <main class="main-content">
+            <h2>Your Shopping Cart</h2>
+            <div class="cart-actions">
+                <button class="btn btn-clear" id="clear-cart-btn">Clear All</button>
+            </div>
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th class="product-col">Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Cart items will be dynamically inserted here by cart.js -->
+                </tbody>
+            </table>
+
+            <div class="cart-summary">
+                <div class="subtotal">
+                    <strong>Subtotal:</strong> <span id="cart-subtotal">₹0.00</span>
+                </div>
+                <button class="btn btn-checkout">Proceed to Checkout</button>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Book Store. All Rights Reserved.</p>
+        <p class="powered-by">Powered by Mayank Sinha</p>
+    </footer>
+
+    <script src="cart.js"></script>
+</body>
+</html>

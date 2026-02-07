@@ -1,0 +1,684 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background: linear-gradient(to bottom, #0d1b2a, #000814); /* Deep Sapphire Gradient */
+    color: #F5F5F5; /* Soft White */
+}
+
+header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background-image: linear-gradient(rgba(27, 38, 59, 0.8), rgba(27, 38, 59, 0.95)), url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=2070'); /* Library background with dark overlay */
+    border-bottom: 1px solid #DAA520; /* Golden Accent */
+    background-size: 150%; /* Zoom in to allow for panning */
+    background-position: center;
+    animation: pan-background 40s linear infinite alternate;
+    position: relative;
+    overflow: hidden;
+}
+
+.logo {
+    width: 100px; /* Adjust as needed */
+    margin-right: 20px; /* Add space between logo and title */
+    border: 6px solid #DAA520; /* Golden border */
+}
+
+header .title-container {
+    flex-grow: 1;
+    text-align: center;
+}
+
+header h1 {
+    margin: 20px 20px 0 20px;
+    color: #DAA520; /* Golden Accent */
+    text-shadow: 0 0 8px rgba(218, 165, 32, 0.5);
+    position: relative; /* Required for the pseudo-element */
+    display: inline-block; /* Ensures the underline fits the text width */
+    padding-bottom: 5px; /* Adds space for the underline */
+    border-bottom: 2px solid #DAA520; /* Static underline */
+}
+
+header .header-subtitle {
+    display: block;
+    color: #DAA520; /* Golden Accent */
+    font-size: 0.8em;
+    font-weight: normal;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px rgba(218, 165, 32, 0.5);
+}
+
+nav {
+    background-color: #1b263b; /* Dark Blue */
+    overflow: hidden;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000; /* Ensures it stays on top of other content */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); /* Adds a subtle shadow when scrolling */
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav li a {
+    display: block;
+    color: #F5F5F5;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    position: relative; /* Needed for the pseudo-element */
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+nav li a:hover {
+    color: #DAA520; /* Golden Accent */
+    text-shadow: 0 0 10px rgba(218, 165, 32, 0.7); /* Golden Glow */
+}
+
+/* Underline animation effect */
+nav li a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: 8px; /* Position of the underline */
+    left: 0;
+    background-color: #DAA520;
+    transform-origin: center;
+    transition: transform 0.3s ease-out;
+}
+
+nav li a:hover::after {
+    transform: scaleX(0.7); /* Control the width of the underline */
+}
+
+.nav li a i {
+    margin-right: 8px;
+}
+
+.page-container {
+    display: flex;
+}
+
+.departments-section {
+    width: 200px;
+    background: linear-gradient(to bottom, #1b263b, #0d1b2a); /* Dark Blue Vertical Gradient */
+    padding: 20px;
+    border-right: 1px solid #415a77; /* Lighter Dark Blue */
+}
+
+.departments-section h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.departments-section ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.departments-section li a {
+    display: block;
+    padding: 10px;
+    color: #F5F5F5;
+    text-decoration: none;
+    border-bottom: 1px solid #415a77; /* Lighter Dark Blue */
+}
+
+.departments-section li a i {
+    margin-right: 10px;
+    width: 20px;
+    transition: transform 0.4s ease;
+}
+
+.departments-section li a:hover {
+    background-color: #DAA520; /* Golden Accent */
+    color: #000814; /* Deepest Blue */
+}
+
+.departments-section li a:hover i {
+    animation: icon-wobble 0.8s ease-in-out;
+}
+
+.container {
+    padding: 20px;
+}
+
+.hero {
+    background-image: url('hero-banner.jpg'); /* Add your hero banner image */
+    background-size: cover;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.main-content {
+    flex-grow: 1;
+}
+
+.hero h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+.welcome-message {
+    color: #F5F5F5;
+    background-color: #1b263b; /* Dark Blue */
+    text-align: center;
+    font-size: 1.2em;
+    padding: 20px;
+}
+
+.btn {
+    background-color: #DAA520; /* Golden Accent */
+    color: #000814; /* Deepest Blue */
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    color: #000000;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+}
+
+.shop-now-container {
+    text-align: center;
+    padding: 20px;
+}
+
+.featured-books {
+    margin-top: 40px;
+}
+
+.featured-books h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.book-card {
+    background: linear-gradient(145deg, #415a77, #1b263b);
+    border: 1px solid #415a77; /* Lighter Dark Blue */
+    padding: 15px;
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative; /* For positioning the shimmer pseudo-element */
+    overflow: hidden;   /* To hide the shimmer overflow */
+    opacity: 0; /* Start hidden for animation */
+    transform: translateY(20px); /* Start slightly lower */
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.book-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    transition: left 0.7s ease-in-out;
+}
+
+.book-card:hover::before {
+    left: 150%;
+}
+.book-card img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.book-card h3 {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+
+.book-card p {
+    color: #E0E1DD; /* Off-white secondary text */
+    margin-bottom: 10px;
+}
+
+.book-card .price {
+    font-weight: bold;
+    color: #FFD700; /* Gold */
+    font-size: 1.1em;
+}
+
+footer {
+    background-color: #1b263b;
+    color: #F5F5F5;
+    text-align: center;
+    padding: 20px 0;
+    width: 100%;
+}
+
+footer .powered-by {
+    font-size: 0.9em;
+    color: #94A3B8; /* Lighter Slate Grey */
+    margin: -10px 0 10px;
+    letter-spacing: 1px;
+}
+
+/* Login Page Styles */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    min-height: calc(100vh - 250px); /* Adjust based on header/footer height */
+}
+
+.login-form {
+    background: #1b263b; /* Dark Blue */
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-form label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #415a77; /* Lighter Dark Blue Border */
+    border-radius: 4px;
+    background-color: #0d1b2a; /* Deep Sapphire */
+    color: #F5F5F5;
+}
+
+.forgot-password {
+    text-align: right;
+    margin-bottom: 15px;
+    margin-top: -10px;
+}
+
+.forgot-password a {
+    color: #DAA520; /* Golden Accent */
+    text-decoration: none;
+    font-size: 0.9em;
+}
+/* Registration Page Styles */
+.registration-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    min-height: calc(100vh - 250px); /* Adjust based on header/footer height */
+}
+
+.registration-form {
+    background: #1b263b; /* Dark Blue */
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+    width: 100%;
+    max-width: 500px;
+}
+
+.registration-form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.registration-form label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.registration-form input,
+.registration-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #415a77; /* Lighter Dark Blue Border */
+    border-radius: 4px;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+    background-color: #0d1b2a; /* Deep Sapphire */
+    color: #F5F5F5;
+}
+
+.gender-options {
+    margin-bottom: 15px;
+}
+
+.gender-options input {
+    width: auto;
+    margin-right: 5px;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Catalogue Page Styles */
+.book-catalogue-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden; /* Ensures the border-radius is applied to the table corners */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.book-catalogue-table th,
+.book-catalogue-table td {
+    padding: 15px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #415a77; /* Lighter Dark Blue for row separation */
+}
+
+.book-catalogue-table th {
+    background-color: #1b263b; /* Dark Blue */
+    color: #DAA520; /* Golden Accent */
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.book-catalogue-table tbody tr {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.book-catalogue-table tbody tr:hover {
+    background-color: #2a3a50; /* A slightly lighter shade for hover */
+    transform: scale(1.02); /* Subtle zoom effect on hover */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+
+.catalogue-book-img {
+    max-width: 60px;
+    height: auto;
+    border-radius: 4px;
+    border: 2px solid #415a77;
+    transition: transform 0.3s ease;
+}
+
+/* Cart Page Styles */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.cart-actions {
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+.cart-table th,
+.cart-table td {
+    border: 1px solid #415a77; /* Lighter Dark Blue */
+    padding: 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.cart-table th {
+    background-color: #1b263b; /* Dark Blue */
+}
+
+.product-col {
+    text-align: left;
+}
+
+.cart-product {
+    display: flex;
+    align-items: center;
+}
+
+.cart-product img {
+    max-width: 60px;
+    height: auto;
+    margin-right: 15px;
+}
+
+.quantity-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.quantity-selector input {
+    width: 40px;
+    text-align: center;
+    border: 1px solid #415a77; /* Lighter Dark Blue Border */
+    background-color: #0d1b2a; /* Deep Sapphire */
+    color: #F5F5F5;
+}
+.quantity-selector input {
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+}
+
+.quantity-btn {
+    background-color: #415a77;
+    color: white;
+    border: 1px solid #415a77;
+    cursor: pointer;
+    padding: 0 10px;
+    font-size: 1.2em;
+    transition: background-color 0.2s;
+}
+
+.btn-remove {
+    background: linear-gradient(to right, #8B0000, #2c0000); /* Dark Red to Black Gradient */
+    color: white;
+}
+
+.btn-clear {
+    background: linear-gradient(to right, #8B0000, #2c0000); /* Dark Red to Black Gradient */
+    color: white;
+}
+
+/* Cart Summary Styles */
+.cart-summary {
+    margin-top: 30px;
+    padding: 20px;
+    background: linear-gradient(to right, #1b263b, #415a77);
+    border-radius: 5px;
+    text-align: right;
+}
+
+.subtotal {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    text-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+
+.subtotal strong {
+    color: #F5F5F5;
+}
+
+.subtotal span {
+    color: #FFD700; /* Gold */
+}
+
+.btn-checkout {
+    background-color: #DAA520; /* Golden Accent */
+    color: #FFFFFF;
+}
+
+/* Checkout Page Styles */
+.checkout-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.checkout-form {
+    flex: 2;
+    min-width: 300px;
+}
+
+.order-summary {
+    flex: 1;
+    min-width: 300px;
+    background-color: #1b263b;
+    padding: 20px;
+    border-radius: 5px;
+    height: fit-content;
+}
+
+.order-summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.order-summary-header h3 {
+    margin: 0;
+}
+
+.order-summary-header i {
+    transition: transform 0.3s ease;
+}
+
+.order-summary-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+}
+
+.order-summary-content.is-open {
+    max-height: 1000px; /* Large enough to fit content */
+    transition: max-height 0.5s ease-in;
+}
+
+/* Form Validation Styles */
+.error-message {
+    color: #F87171; /* Red */
+    font-size: 0.8em;
+    margin-top: -15px;
+    margin-bottom: 10px;
+    min-height: 1em; /* Reserve space to prevent layout shifts */
+}
+
+input.invalid {
+    border-color: #F87171; /* Red border */
+    box-shadow: 0 0 5px rgba(248, 113, 113, 0.5);
+}
+
+.required-star {
+    color: #F87171; /* Red */
+    margin-left: 4px;
+}
+
+/* Password Strength Indicator Styles */
+.password-strength {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    height: 20px;
+}
+
+.strength-bar {
+    flex-grow: 1;
+    height: 8px;
+    background-color: #334155;
+    border-radius: 4px;
+    transition: all 0.3s ease-in-out;
+    width: 0%;
+}
+
+.strength-bar.weak {
+    background-color: #ef4444; /* Red */
+    width: 33%;
+}
+.strength-bar.medium {
+    background-color: #f59e0b; /* Amber */
+    width: 66%;
+}
+.strength-bar.strong {
+    background-color: #22c55e; /* Green */
+    width: 100%;
+}
+
+/* Password Toggle Icon Styles */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper i {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #94A3B8; /* Lighter Slate Grey */
+}
+
+/* Keyframes for Fade-in Animation */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Keyframes for Header Background Animation */
+@keyframes pan-background {
+    0% {
+        background-position: 20% 50%;
+    }
+    100% {
+        background-position: 80% 50%;
+    }
+}
+
+/* Keyframes for Department Icon Wobble Animation */
+@keyframes icon-wobble {
+    0% { transform: translateX(0%); }
+    15% { transform: translateX(-6px) rotate(-5deg); }
+    30% { transform: translateX(4px) rotate(3deg); }
+    45% { transform: translateX(-4px) rotate(-3deg); }
+    60% { transform: translateX(2px) rotate(2deg); }
+    75% { transform: translateX(-1px) rotate(-1deg); }
+    100% { transform: translateX(0%); }
+}

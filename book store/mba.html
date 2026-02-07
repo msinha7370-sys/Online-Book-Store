@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBA Books - Book Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiZi7LawGUErrBGppFEVYONMln6EGyaOBBVw&s" alt="Book Store Logo" class="logo">
+        <div class="title-container">
+            <h1>DRONACHARYA GROUP OF INSTITUTION</h1>
+            <span class="header-subtitle">BY MAYANK SINHA</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> HOME</a></li>
+            <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> LOGIN</a></li>
+            <li><a href="registration.html"><i class="fa-solid fa-user-plus"></i> REGISTRATION</a></li>
+            <li><a href="catalogue.html"><i class="fa-solid fa-book-open"></i> CATALOGUE</a></li>
+            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> CART <span id="cart-count">0</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="page-container">
+        <main class="main-content">
+            <h2>MBA Books</h2>
+            <table class="book-catalogue-table">
+                <thead>
+                    <tr>
+                        <th>Sr.No.</th>
+                        <th>Book Image</th>
+                        <th>Book Name</th>
+                        <th>Book Price</th>
+                        <th>Add to Cart</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTU1TOfttqhdZkOa9To55LLAUjNzU6jVCHl4CBEFLXEEC3w1sTRcU3goDeEQ167x9hayc3LikqS5F_WGBWyc1-Ywn8Fmw_xqsL8NaJguEPG8LaZT010XFQBPA" alt="The Lean Startup" class="catalogue-book-img"></td>
+                        <td>The Lean Startup</td>
+                        <td>₹599</td>
+                        <td><button class="btn">Add to Cart</button></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTpvmHpBmK_ZZ1YaquhQcLcVxhdMgJEkTLOl4fB0xW16v_8vqO4zJ5v0CbMniMoOintAe8VB8V4HnxAgxQEktPwuhv9zwkr" alt="Zero to One" class="catalogue-book-img"></td>
+                        <td>Zero to One: Notes on Startups, or How to Build the Future</td>
+                        <td>₹450</td>
+                        <td><button class="btn">Add to Cart</button></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTjxCKtGpkwK_df5DE19MfX8EzfHJOoVcTdeAPUfU--WxiA3nzA4mP039qF_UvtyN9tr__WVnhUcRbkCKKcvI7LLX6rkD1Mp-bEQ3kTdJlw" alt="Principles of Marketing" class="catalogue-book-img"></td>
+                        <td>Principles of Marketing by Philip Kotler</td>
+                        <td>₹899</td>
+                        <td><button class="btn">Add to Cart</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Book Store. All Rights Reserved.</p>
+        <p class="powered-by">Powered by Mayank Sinha</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartCount = document.getElementById('cart-count');
+
+            const updateCartCounter = () => {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                cartCount.textContent = cart.length;
+            };
+
+            const addToCartButtons = document.querySelectorAll('.btn');
+
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const tableRow = event.target.closest('tr');
+                    const book = {
+                        image: tableRow.querySelector('.catalogue-book-img').src,
+                        name: tableRow.children[2].textContent,
+                        price: tableRow.children[3].textContent
+                    };
+
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    cart.push(book);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+
+                    updateCartCounter();
+                    alert(`"${book.name}" has been added to your cart.`);
+                });
+            });
+
+            updateCartCounter(); // Initial count on page load
+        });
+    </script>
+</body>
+</html>
