@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +8,11 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
     <header>
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiZi7LawGUErrBGppFEVYONMln6EGyaOBBVw&s" alt="Book Store Logo" class="logo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiZi7LawGUErrBGppFEVYONMln6EGyaOBBVw&s"
+            alt="Book Store Logo" class="logo">
         <div class="title-container">
             <h1>DRONACHARYA GROUP OF INSTITUTION</h1>
             <span class="header-subtitle">BY MAYANK SINHA</span>
@@ -30,20 +33,22 @@
         <form class="login-form">
             <h2>Login</h2>
             <label for="username">Username</label>
-            <input type="text" id="username" name="username" placeholder="Enter your username" required autocomplete="username">
+            <input type="text" id="username" name="username" placeholder="Enter your username" required
+                autocomplete="username">
             <div class="error-message"></div>
-            
+
             <label for="password">Password</label>
             <div class="password-wrapper">
-                <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+                <input type="password" id="password" name="password" placeholder="Enter your password" required
+                    autocomplete="current-password">
                 <i class="fa-solid fa-eye" id="togglePassword"></i>
             </div>
             <div class="error-message" data-for="password"></div>
-            
+
             <div class="forgot-password">
                 <a href="#">Forgot Password?</a>
             </div>
-            
+
             <button type="submit" class="btn">Login</button>
             <p class="login-link">Don't have an account? <a href="registration.html">Register</a></p>
         </form>
@@ -79,15 +84,40 @@
                 errorDisplay.textContent = '';
             };
 
-            form.addEventListener('submit', (e) => {
+            form.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 let isValid = true;
                 if (username.value.trim() === '') { showError(username, 'Username is required'); isValid = false; } else { showSuccess(username); }
                 if (password.value.trim() === '') { showError(password, 'Password is required'); isValid = false; } else { showSuccess(password); }
 
                 if (isValid) {
-                    alert('Login successful!');
-                    window.location.href = 'index.html';
+                    try {
+                        // TODO: Replace YOUR-BACKEND-URL with your live Render backend URL
+                        const response = await fetch('https://YOUR-BACKEND-URL.onrender.com/api/login', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                username: username.value,
+                                password: password.value
+                            })
+                        });
+
+                        const data = await response.json();
+
+                        if (response.ok) {
+                            alert('Login successful!');
+                            // Store user info if needed
+                            localStorage.setItem('user', JSON.stringify(data.user));
+                            window.location.href = 'index.html';
+                        } else {
+                            alert(data.message || 'Login failed');
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('Login failed: ' + error.message + '. Ensure the server is running on port 5000.');
+                    }
                 }
             });
 
@@ -99,5 +129,7 @@
             });
         });
     </script>
+    <script src="auth_ui.js"></script>
 </body>
+
 </html>

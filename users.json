@@ -1,0 +1,24 @@
+[
+  {
+    "id": "1770579636068",
+    "fullname": "Test User 2",
+    "email": "test2@example.com",
+    "username": "testuser2",
+    "password": "$2b$10$CpEqVjHo4vFcYFJvT2Qlk.GrwjP/MevfCBF/Y1L5SFZpb161bNjhO",
+    "gender": "male",
+    "address": "123 Test St",
+    "mobile": "1234567890",
+    "createdAt": "2026-02-08T19:40:36.068Z"
+  },
+  {
+    "id": "1770579695643",
+    "fullname": "mayank",
+    "email": "m.sinha7370@gmail.com",
+    "username": "admin",
+    "password": "$2b$10$8JMAGtzGYX5wrnxFBzRHSOxW0EIf.ez6Hn8lQGewn4M8qIxf7W.He",
+    "gender": "male",
+    "address": "dronacharya",
+    "mobile": "7370096203",
+    "createdAt": "2026-02-08T19:41:35.643Z"
+  }
+]

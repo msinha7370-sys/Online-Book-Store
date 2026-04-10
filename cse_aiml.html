@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +8,11 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
     <header>
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiZi7LawGUErrBGppFEVYONMln6EGyaOBBVw&s" alt="Book Store Logo" class="logo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiZi7LawGUErrBGppFEVYONMln6EGyaOBBVw&s"
+            alt="Book Store Logo" class="logo">
         <div class="title-container">
             <h1>DRONACHARYA GROUP OF INSTITUTION</h1>
             <span class="header-subtitle">BY MAYANK SINHA</span>
@@ -22,47 +25,72 @@
             <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> LOGIN</a></li>
             <li><a href="registration.html"><i class="fa-solid fa-user-plus"></i> REGISTRATION</a></li>
             <li><a href="catalogue.html"><i class="fa-solid fa-book-open"></i> CATALOGUE</a></li>
-            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> CART <span id="cart-count">0</span></a></li>
+            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> CART <span id="cart-count">0</span></a>
+            </li>
         </ul>
     </nav>
 
     <div class="page-container">
         <main class="main-content">
             <h2>AI & Machine Learning Books</h2>
-            <table class="book-catalogue-table">
-                <thead>
-                    <tr>
-                        <th>Sr.No.</th>
-                        <th>Book Image</th>
-                        <th>Book Name</th>
-                        <th>Book Price</th>
-                        <th>Add to Cart</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td><img src="https://m.media-amazon.com/images/I/51vRTHZlxAL._AC_UF1000,1000_QL80_.jpg" alt="Artificial Intelligence: A Modern Approach" class="catalogue-book-img"></td>
-                        <td>Artificial Intelligence: A Modern Approach</td>
-                        <td>₹1,999</td>
-                        <td><button class="btn">Add to Cart</button></td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td><img src="https://m.media-amazon.com/images/I/510gb-4C49L.jpg" alt="Pattern Recognition and Machine Learning" class="catalogue-book-img"></td>
-                        <td>Pattern Recognition and Machine Learning</td>
-                        <td>₹4,500</td>
-                        <td><button class="btn">Add to Cart</button></td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td><img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQsJFm76N4npTbLu5iWRkp_ZgvvJWbAjtix3Vk8cRuLAZhur7oY443TsrhldS2U3nLzeCxWnFWJ-CFUOFLGTF4L22RiRGI2feG2nvgn9P0" alt="Deep Learning" class="catalogue-book-img"></td>
-                        <td>Deep Learning (Adaptive Computation and Machine Learning series)</td>
-                        <td>₹3,800</td>
-                        <td><button class="btn">Add to Cart</button></td>
-                    </tr>
-                </tbody>
-            </table>
+
+            <div class="controls-container">
+                <input type="text" id="searchInput" placeholder="Search for books...">
+                <select id="sortSelect">
+                    <option value="default">Sort by</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                </select>
+            </div>
+
+            <div class="book-list" id="bookList">
+                <!-- Book 1 -->
+                <div class="book-card" data-name="Artificial Intelligence: A Modern Approach" data-price="1999">
+                    <img src="https://m.media-amazon.com/images/I/51vRTHZlxAL._AC_UF1000,1000_QL80_.jpg"
+                        alt="Artificial Intelligence: A Modern Approach">
+                    <h3>Artificial Intelligence: A Modern Approach</h3>
+                    <p>Stuart Russell & Peter Norvig</p>
+                    <div class="price">₹1,999</div>
+                    <button class="btn add-to-cart-btn" data-id="ai-modern"
+                        data-title="Artificial Intelligence: A Modern Approach" data-price="1999"
+                        data-image="https://m.media-amazon.com/images/I/51vRTHZlxAL._AC_UF1000,1000_QL80_.jpg">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Book 2 -->
+                <div class="book-card" data-name="Pattern Recognition and Machine Learning" data-price="4500">
+                    <img src="https://m.media-amazon.com/images/I/510gb-4C49L.jpg"
+                        alt="Pattern Recognition and Machine Learning">
+                    <h3>Pattern Recognition and Machine Learning</h3>
+                    <p>Christopher M. Bishop</p>
+                    <div class="price">₹4,500</div>
+                    <button class="btn add-to-cart-btn" data-id="pattern-recog"
+                        data-title="Pattern Recognition and Machine Learning" data-price="4500"
+                        data-image="https://m.media-amazon.com/images/I/510gb-4C49L.jpg">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Book 3 -->
+                <div class="book-card" data-name="Deep Learning" data-price="3800">
+                    <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQsJFm76N4npTbLu5iWRkp_ZgvvJWbAjtix3Vk8cRuLAZhur7oY443TsrhldS2U3nLzeCxWnFWJ-CFUOFLGTF4L22RiRGI2feG2nvgn9P0"
+                        alt="Deep Learning">
+                    <h3>Deep Learning</h3>
+                    <p>Ian Goodfellow, Yoshua Bengio, Aaron Courville</p>
+                    <div class="price">₹3,800</div>
+                    <button class="btn add-to-cart-btn" data-id="deep-learning" data-title="Deep Learning"
+                        data-price="3800"
+                        data-image="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQsJFm76N4npTbLu5iWRkp_ZgvvJWbAjtix3Vk8cRuLAZhur7oY443TsrhldS2U3nLzeCxWnFWJ-CFUOFLGTF4L22RiRGI2feG2nvgn9P0">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div id="noResults" class="no-results">
+                No books found using that search term.
+            </div>
+
         </main>
     </div>
 
@@ -74,34 +102,97 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const cartCount = document.getElementById('cart-count');
+            const searchInput = document.getElementById('searchInput');
+            const sortSelect = document.getElementById('sortSelect');
+            const bookList = document.getElementById('bookList');
+            const noResults = document.getElementById('noResults');
+            const books = Array.from(document.querySelectorAll('.book-card'));
 
+            // --- Cart Functionality ---
             const updateCartCounter = () => {
                 const cart = JSON.parse(localStorage.getItem('cart')) || [];
                 cartCount.textContent = cart.length;
             };
 
-            const addToCartButtons = document.querySelectorAll('.btn');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
 
             addToCartButtons.forEach(button => {
                 button.addEventListener('click', (event) => {
-                    const tableRow = event.target.closest('tr');
+                    const bookId = event.target.dataset.id;
                     const book = {
-                        image: tableRow.querySelector('.catalogue-book-img').src,
-                        name: tableRow.children[2].textContent,
-                        price: tableRow.children[3].textContent
+                        id: bookId,
+                        image: event.target.dataset.image,
+                        name: event.target.dataset.title,
+                        price: '₹' + event.target.dataset.price,
+                        quantity: 1
                     };
 
                     let cart = JSON.parse(localStorage.getItem('cart')) || [];
-                    cart.push(book);
+                    const existingItemIndex = cart.findIndex(item => item.id === bookId);
+
+                    if (existingItemIndex > -1) {
+                        cart[existingItemIndex].quantity++;
+                    } else {
+                        cart.push(book);
+                    }
                     localStorage.setItem('cart', JSON.stringify(cart));
 
                     updateCartCounter();
+                    // Optional: Custom toast notification instead of alert for better UX
                     alert(`"${book.name}" has been added to your cart.`);
                 });
             });
 
-            updateCartCounter(); // Initial count on page load
+            updateCartCounter(); // Initial count
+
+            // --- Search Functionality ---
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                let visibleCount = 0;
+
+                books.forEach(book => {
+                    const title = book.dataset.name.toLowerCase();
+                    if (title.includes(searchTerm)) {
+                        book.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        book.style.display = 'none';
+                    }
+                });
+
+                if (visibleCount === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            });
+
+            // --- Sort Functionality ---
+            sortSelect.addEventListener('change', (e) => {
+                const sortType = e.target.value;
+                const sortedBooks = [...books];
+
+                if (sortType === 'price-low') {
+                    sortedBooks.sort((a, b) => parseFloat(a.dataset.price) - parseFloat(b.dataset.price));
+                } else if (sortType === 'price-high') {
+                    sortedBooks.sort((a, b) => parseFloat(b.dataset.price) - parseFloat(a.dataset.price));
+                } else {
+                    // Default order (assuming HTML order is default)
+                    // In a real app with IDs, we might sort by ID or original index
+                    // For now, reloading the page restores original order, or we just leave them sorted
+                }
+
+                // Re-append books in new order
+                sortedBooks.forEach(book => bookList.appendChild(book));
+            });
+
+            // Staggered animation for book cards
+            books.forEach((card, index) => {
+                card.style.animationDelay = `${index * 100}ms`;
+            });
         });
     </script>
+    <script src="auth_ui.js"></script>
 </body>
+
 </html>

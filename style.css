@@ -1,17 +1,22 @@
 body {
     font-family: sans-serif;
     margin: 0;
-    background: linear-gradient(to bottom, #0d1b2a, #000814); /* Deep Sapphire Gradient */
-    color: #F5F5F5; /* Soft White */
+    background: linear-gradient(to bottom, #0d1b2a, #000814);
+    /* Deep Sapphire Gradient */
+    color: #F5F5F5;
+    /* Soft White */
 }
 
 header {
     display: flex;
     align-items: center;
     padding: 20px;
-    background-image: linear-gradient(rgba(27, 38, 59, 0.8), rgba(27, 38, 59, 0.95)), url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=2070'); /* Library background with dark overlay */
-    border-bottom: 1px solid #DAA520; /* Golden Accent */
-    background-size: 150%; /* Zoom in to allow for panning */
+    background-image: linear-gradient(rgba(27, 38, 59, 0.8), rgba(27, 38, 59, 0.95)), url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=2070');
+    /* Library background with dark overlay */
+    border-bottom: 1px solid #DAA520;
+    /* Golden Accent */
+    background-size: 150%;
+    /* Zoom in to allow for panning */
     background-position: center;
     animation: pan-background 40s linear infinite alternate;
     position: relative;
@@ -19,9 +24,12 @@ header {
 }
 
 .logo {
-    width: 100px; /* Adjust as needed */
-    margin-right: 20px; /* Add space between logo and title */
-    border: 6px solid #DAA520; /* Golden border */
+    width: 100px;
+    /* Adjust as needed */
+    margin-right: 20px;
+    /* Add space between logo and title */
+    border: 6px solid #DAA520;
+    /* Golden border */
 }
 
 header .title-container {
@@ -31,17 +39,23 @@ header .title-container {
 
 header h1 {
     margin: 20px 20px 0 20px;
-    color: #DAA520; /* Golden Accent */
+    color: #DAA520;
+    /* Golden Accent */
     text-shadow: 0 0 8px rgba(218, 165, 32, 0.5);
-    position: relative; /* Required for the pseudo-element */
-    display: inline-block; /* Ensures the underline fits the text width */
-    padding-bottom: 5px; /* Adds space for the underline */
-    border-bottom: 2px solid #DAA520; /* Static underline */
+    position: relative;
+    /* Required for the pseudo-element */
+    display: inline-block;
+    /* Ensures the underline fits the text width */
+    padding-bottom: 5px;
+    /* Adds space for the underline */
+    border-bottom: 2px solid #DAA520;
+    /* Static underline */
 }
 
 header .header-subtitle {
     display: block;
-    color: #DAA520; /* Golden Accent */
+    color: #DAA520;
+    /* Golden Accent */
     font-size: 0.8em;
     font-weight: normal;
     margin-top: 5px;
@@ -50,13 +64,16 @@ header .header-subtitle {
 }
 
 nav {
-    background-color: #1b263b; /* Dark Blue */
+    background-color: #1b263b;
+    /* Dark Blue */
     overflow: hidden;
     position: sticky;
     top: 0;
     width: 100%;
-    z-index: 1000; /* Ensures it stays on top of other content */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); /* Adds a subtle shadow when scrolling */
+    z-index: 1000;
+    /* Ensures it stays on top of other content */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    /* Adds a subtle shadow when scrolling */
 }
 
 nav ul {
@@ -73,13 +90,16 @@ nav li a {
     text-align: center;
     padding: 14px 16px;
     text-decoration: none;
-    position: relative; /* Needed for the pseudo-element */
+    position: relative;
+    /* Needed for the pseudo-element */
     transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
 nav li a:hover {
-    color: #DAA520; /* Golden Accent */
-    text-shadow: 0 0 10px rgba(218, 165, 32, 0.7); /* Golden Glow */
+    color: #DAA520;
+    /* Golden Accent */
+    text-shadow: 0 0 10px rgba(218, 165, 32, 0.7);
+    /* Golden Glow */
 }
 
 /* Underline animation effect */
@@ -89,7 +109,8 @@ nav li a::after {
     width: 100%;
     transform: scaleX(0);
     height: 2px;
-    bottom: 8px; /* Position of the underline */
+    bottom: 8px;
+    /* Position of the underline */
     left: 0;
     background-color: #DAA520;
     transform-origin: center;
@@ -97,7 +118,8 @@ nav li a::after {
 }
 
 nav li a:hover::after {
-    transform: scaleX(0.7); /* Control the width of the underline */
+    transform: scaleX(0.7);
+    /* Control the width of the underline */
 }
 
 .nav li a i {
@@ -110,9 +132,11 @@ nav li a:hover::after {
 
 .departments-section {
     width: 200px;
-    background: linear-gradient(to bottom, #1b263b, #0d1b2a); /* Dark Blue Vertical Gradient */
+    background: linear-gradient(to bottom, #1b263b, #0d1b2a);
+    /* Dark Blue Vertical Gradient */
     padding: 20px;
-    border-right: 1px solid #415a77; /* Lighter Dark Blue */
+    border-right: 1px solid #415a77;
+    /* Lighter Dark Blue */
 }
 
 .departments-section h2 {
@@ -130,7 +154,8 @@ nav li a:hover::after {
     padding: 10px;
     color: #F5F5F5;
     text-decoration: none;
-    border-bottom: 1px solid #415a77; /* Lighter Dark Blue */
+    border-bottom: 1px solid #415a77;
+    /* Lighter Dark Blue */
 }
 
 .departments-section li a i {
@@ -140,8 +165,10 @@ nav li a:hover::after {
 }
 
 .departments-section li a:hover {
-    background-color: #DAA520; /* Golden Accent */
-    color: #000814; /* Deepest Blue */
+    background-color: #DAA520;
+    /* Golden Accent */
+    color: #000814;
+    /* Deepest Blue */
 }
 
 .departments-section li a:hover i {
@@ -153,7 +180,8 @@ nav li a:hover::after {
 }
 
 .hero {
-    background-image: url('hero-banner.jpg'); /* Add your hero banner image */
+    background-image: url('hero-banner.jpg');
+    /* Add your hero banner image */
     background-size: cover;
     color: white;
     text-align: center;
@@ -176,15 +204,18 @@ nav li a:hover::after {
 
 .welcome-message {
     color: #F5F5F5;
-    background-color: #1b263b; /* Dark Blue */
+    background-color: #1b263b;
+    /* Dark Blue */
     text-align: center;
     font-size: 1.2em;
     padding: 20px;
 }
 
 .btn {
-    background-color: #DAA520; /* Golden Accent */
-    color: #000814; /* Deepest Blue */
+    background-color: #DAA520;
+    /* Golden Accent */
+    color: #000814;
+    /* Deepest Blue */
     padding: 10px 20px;
     text-decoration: none;
     border-radius: 5px;
@@ -220,16 +251,21 @@ nav li a:hover::after {
 
 .book-card {
     background: linear-gradient(145deg, #415a77, #1b263b);
-    border: 1px solid #415a77; /* Lighter Dark Blue */
+    border: 1px solid #415a77;
+    /* Lighter Dark Blue */
     padding: 15px;
     text-align: center;
     border-radius: 5px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    position: relative; /* For positioning the shimmer pseudo-element */
-    overflow: hidden;   /* To hide the shimmer overflow */
-    opacity: 0; /* Start hidden for animation */
-    transform: translateY(20px); /* Start slightly lower */
+    position: relative;
+    /* For positioning the shimmer pseudo-element */
+    overflow: hidden;
+    /* To hide the shimmer overflow */
+    opacity: 0;
+    /* Start hidden for animation */
+    transform: translateY(20px);
+    /* Start slightly lower */
     animation: fadeInUp 0.5s ease-out forwards;
 }
 
@@ -248,6 +284,7 @@ nav li a:hover::after {
 .book-card:hover::before {
     left: 150%;
 }
+
 .book-card img {
     max-width: 100%;
     height: auto;
@@ -260,13 +297,15 @@ nav li a:hover::after {
 }
 
 .book-card p {
-    color: #E0E1DD; /* Off-white secondary text */
+    color: #E0E1DD;
+    /* Off-white secondary text */
     margin-bottom: 10px;
 }
 
 .book-card .price {
     font-weight: bold;
-    color: #FFD700; /* Gold */
+    color: #FFD700;
+    /* Gold */
     font-size: 1.1em;
 }
 
@@ -280,7 +319,8 @@ footer {
 
 footer .powered-by {
     font-size: 0.9em;
-    color: #94A3B8; /* Lighter Slate Grey */
+    color: #94A3B8;
+    /* Lighter Slate Grey */
     margin: -10px 0 10px;
     letter-spacing: 1px;
 }
@@ -291,14 +331,16 @@ footer .powered-by {
     justify-content: center;
     align-items: center;
     padding: 50px 20px;
-    min-height: calc(100vh - 250px); /* Adjust based on header/footer height */
+    min-height: calc(100vh - 250px);
+    /* Adjust based on header/footer height */
 }
 
 .login-form {
-    background: #1b263b; /* Dark Blue */
+    background: #1b263b;
+    /* Dark Blue */
     padding: 40px;
     border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
     width: 100%;
     max-width: 400px;
 }
@@ -317,9 +359,11 @@ footer .powered-by {
     width: 100%;
     padding: 10px;
     margin-bottom: 20px;
-    border: 1px solid #415a77; /* Lighter Dark Blue Border */
+    border: 1px solid #415a77;
+    /* Lighter Dark Blue Border */
     border-radius: 4px;
-    background-color: #0d1b2a; /* Deep Sapphire */
+    background-color: #0d1b2a;
+    /* Deep Sapphire */
     color: #F5F5F5;
 }
 
@@ -330,24 +374,28 @@ footer .powered-by {
 }
 
 .forgot-password a {
-    color: #DAA520; /* Golden Accent */
+    color: #DAA520;
+    /* Golden Accent */
     text-decoration: none;
     font-size: 0.9em;
 }
+
 /* Registration Page Styles */
 .registration-container {
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 50px 20px;
-    min-height: calc(100vh - 250px); /* Adjust based on header/footer height */
+    min-height: calc(100vh - 250px);
+    /* Adjust based on header/footer height */
 }
 
 .registration-form {
-    background: #1b263b; /* Dark Blue */
+    background: #1b263b;
+    /* Dark Blue */
     padding: 40px;
     border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
     width: 100%;
     max-width: 500px;
 }
@@ -367,10 +415,13 @@ footer .powered-by {
     width: 100%;
     padding: 10px;
     margin-bottom: 15px;
-    border: 1px solid #415a77; /* Lighter Dark Blue Border */
+    border: 1px solid #415a77;
+    /* Lighter Dark Blue Border */
     border-radius: 4px;
-    box-sizing: border-box; /* Ensures padding doesn't affect width */
-    background-color: #0d1b2a; /* Deep Sapphire */
+    box-sizing: border-box;
+    /* Ensures padding doesn't affect width */
+    background-color: #0d1b2a;
+    /* Deep Sapphire */
     color: #F5F5F5;
 }
 
@@ -395,7 +446,8 @@ footer .powered-by {
     border-spacing: 0;
     margin-top: 20px;
     border-radius: 8px;
-    overflow: hidden; /* Ensures the border-radius is applied to the table corners */
+    overflow: hidden;
+    /* Ensures the border-radius is applied to the table corners */
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
@@ -404,12 +456,15 @@ footer .powered-by {
     padding: 15px;
     text-align: left;
     vertical-align: middle;
-    border-bottom: 1px solid #415a77; /* Lighter Dark Blue for row separation */
+    border-bottom: 1px solid #415a77;
+    /* Lighter Dark Blue for row separation */
 }
 
 .book-catalogue-table th {
-    background-color: #1b263b; /* Dark Blue */
-    color: #DAA520; /* Golden Accent */
+    background-color: #1b263b;
+    /* Dark Blue */
+    color: #DAA520;
+    /* Golden Accent */
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -420,8 +475,10 @@ footer .powered-by {
 }
 
 .book-catalogue-table tbody tr:hover {
-    background-color: #2a3a50; /* A slightly lighter shade for hover */
-    transform: scale(1.02); /* Subtle zoom effect on hover */
+    background-color: #2a3a50;
+    /* A slightly lighter shade for hover */
+    transform: scale(1.02);
+    /* Subtle zoom effect on hover */
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
     cursor: pointer;
 }
@@ -448,14 +505,16 @@ footer .powered-by {
 
 .cart-table th,
 .cart-table td {
-    border: 1px solid #415a77; /* Lighter Dark Blue */
+    border: 1px solid #415a77;
+    /* Lighter Dark Blue */
     padding: 12px;
     text-align: center;
     vertical-align: middle;
 }
 
 .cart-table th {
-    background-color: #1b263b; /* Dark Blue */
+    background-color: #1b263b;
+    /* Dark Blue */
 }
 
 .product-col {
@@ -482,10 +541,13 @@ footer .powered-by {
 .quantity-selector input {
     width: 40px;
     text-align: center;
-    border: 1px solid #415a77; /* Lighter Dark Blue Border */
-    background-color: #0d1b2a; /* Deep Sapphire */
+    border: 1px solid #415a77;
+    /* Lighter Dark Blue Border */
+    background-color: #0d1b2a;
+    /* Deep Sapphire */
     color: #F5F5F5;
 }
+
 .quantity-selector input {
     border-left: none;
     border-right: none;
@@ -503,12 +565,14 @@ footer .powered-by {
 }
 
 .btn-remove {
-    background: linear-gradient(to right, #8B0000, #2c0000); /* Dark Red to Black Gradient */
+    background: linear-gradient(to right, #8B0000, #2c0000);
+    /* Dark Red to Black Gradient */
     color: white;
 }
 
 .btn-clear {
-    background: linear-gradient(to right, #8B0000, #2c0000); /* Dark Red to Black Gradient */
+    background: linear-gradient(to right, #8B0000, #2c0000);
+    /* Dark Red to Black Gradient */
     color: white;
 }
 
@@ -524,7 +588,7 @@ footer .powered-by {
 .subtotal {
     font-size: 1.5em;
     margin-bottom: 20px;
-    text-shadow: 0 0 5px rgba(0,0,0,0.5);
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
 }
 
 .subtotal strong {
@@ -532,11 +596,13 @@ footer .powered-by {
 }
 
 .subtotal span {
-    color: #FFD700; /* Gold */
+    color: #FFD700;
+    /* Gold */
 }
 
 .btn-checkout {
-    background-color: #DAA520; /* Golden Accent */
+    background-color: #DAA520;
+    /* Golden Accent */
     color: #FFFFFF;
 }
 
@@ -584,26 +650,31 @@ footer .powered-by {
 }
 
 .order-summary-content.is-open {
-    max-height: 1000px; /* Large enough to fit content */
+    max-height: 1000px;
+    /* Large enough to fit content */
     transition: max-height 0.5s ease-in;
 }
 
 /* Form Validation Styles */
 .error-message {
-    color: #F87171; /* Red */
+    color: #F87171;
+    /* Red */
     font-size: 0.8em;
     margin-top: -15px;
     margin-bottom: 10px;
-    min-height: 1em; /* Reserve space to prevent layout shifts */
+    min-height: 1em;
+    /* Reserve space to prevent layout shifts */
 }
 
 input.invalid {
-    border-color: #F87171; /* Red border */
+    border-color: #F87171;
+    /* Red border */
     box-shadow: 0 0 5px rgba(248, 113, 113, 0.5);
 }
 
 .required-star {
-    color: #F87171; /* Red */
+    color: #F87171;
+    /* Red */
     margin-left: 4px;
 }
 
@@ -627,15 +698,20 @@ input.invalid {
 }
 
 .strength-bar.weak {
-    background-color: #ef4444; /* Red */
+    background-color: #ef4444;
+    /* Red */
     width: 33%;
 }
+
 .strength-bar.medium {
-    background-color: #f59e0b; /* Amber */
+    background-color: #f59e0b;
+    /* Amber */
     width: 66%;
 }
+
 .strength-bar.strong {
-    background-color: #22c55e; /* Green */
+    background-color: #22c55e;
+    /* Green */
     width: 100%;
 }
 
@@ -651,7 +727,8 @@ input.invalid {
     right: 15px;
     transform: translateY(-50%);
     cursor: pointer;
-    color: #94A3B8; /* Lighter Slate Grey */
+    color: #94A3B8;
+    /* Lighter Slate Grey */
 }
 
 /* Keyframes for Fade-in Animation */
@@ -667,6 +744,7 @@ input.invalid {
     0% {
         background-position: 20% 50%;
     }
+
     100% {
         background-position: 80% 50%;
     }
@@ -674,11 +752,228 @@ input.invalid {
 
 /* Keyframes for Department Icon Wobble Animation */
 @keyframes icon-wobble {
-    0% { transform: translateX(0%); }
-    15% { transform: translateX(-6px) rotate(-5deg); }
-    30% { transform: translateX(4px) rotate(3deg); }
-    45% { transform: translateX(-4px) rotate(-3deg); }
-    60% { transform: translateX(2px) rotate(2deg); }
-    75% { transform: translateX(-1px) rotate(-1deg); }
-    100% { transform: translateX(0%); }
+    0% {
+        transform: translateX(0%);
+    }
+
+    15% {
+        transform: translateX(-6px) rotate(-5deg);
+    }
+
+    30% {
+        transform: translateX(4px) rotate(3deg);
+    }
+
+    45% {
+        transform: translateX(-4px) rotate(-3deg);
+    }
+
+    60% {
+        transform: translateX(2px) rotate(2deg);
+    }
+
+    75% {
+        transform: translateX(-1px) rotate(-1deg);
+    }
+
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+/* Controls Container (Search & Sort) */
+.controls-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(27, 38, 59, 0.5);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.controls-container input,
+.controls-container select {
+    padding: 10px 15px;
+    border: 1px solid #415a77;
+    border-radius: 5px;
+    background-color: #0d1b2a;
+    color: #F5F5F5;
+    font-size: 1em;
+    outline: none;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.controls-container input {
+    width: 300px;
+}
+
+.controls-container input:focus,
+.controls-container select:focus {
+    border-color: #DAA520;
+    box-shadow: 0 0 10px rgba(218, 165, 32, 0.3);
+}
+
+.no-results {
+    text-align: center;
+    font-size: 1.2em;
+    color: #94A3B8;
+    margin-top: 50px;
+    width: 100%;
+    display: none;
+    /* Hidden by default */
+}
+
+/* =========================================
+   Global Animation Enhancements
+   ========================================= */
+
+/* 1. Page Content Fade In */
+/* Smoothly fade in main content areas on page load */
+.page-container,
+main,
+.login-container,
+.registration-container {
+    animation: fadeInPage 0.8s ease-out forwards;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. Header Text Animations */
+header h1 {
+    animation: slideDownText 0.8s ease-out forwards;
+}
+
+header .header-subtitle {
+    opacity: 0;
+    /* Start hidden to allow animation to fade it in */
+    animation: slideDownText 1s ease-out forwards 0.2s;
+    /* Delayed slightly */
+}
+
+@keyframes slideDownText {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3. Button Interaction Effects */
+/* Add a shine/sweep effect to all action buttons on hover */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.btn:hover::after {
+    left: 100%;
+}
+
+/* 4. Input Field Dynamic Focus */
+/* Scale up slightly on focus to draw attention */
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    transform: scale(1.02);
+    border-color: #DAA520;
+    box-shadow: 0 0 15px rgba(218, 165, 32, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* 5. Sidebar/Department List Staggered Animation */
+.departments-section li {
+    opacity: 0;
+    animation: slideInLeft 0.5s ease-out forwards;
+}
+
+.departments-section li:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.departments-section li:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.departments-section li:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.departments-section li:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.departments-section li:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.departments-section li:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+.departments-section li:nth-child(7) {
+    animation-delay: 0.7s;
+}
+
+.departments-section li:nth-child(8) {
+    animation-delay: 0.8s;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 6. Form Container Entry Animation */
+.login-form,
+.registration-form {
+    animation: floatUp 0.8s ease-out forwards;
+}
+
+@keyframes floatUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

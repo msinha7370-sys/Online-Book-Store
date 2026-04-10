@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +8,11 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
     <header>
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiZi7LawGUErrBGppFEVYONMln6EGyaOBBVw&s" alt="Book Store Logo" class="logo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiZi7LawGUErrBGppFEVYONMln6EGyaOBBVw&s"
+            alt="Book Store Logo" class="logo">
         <div class="title-container">
             <h1>DRONACHARYA GROUP OF INSTITUTION</h1>
             <span class="header-subtitle">BY MAYANK SINHA</span>
@@ -22,7 +25,8 @@
             <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> LOGIN</a></li>
             <li><a href="registration.html"><i class="fa-solid fa-user-plus"></i> REGISTRATION</a></li>
             <li><a href="catalogue.html"><i class="fa-solid fa-book-open"></i> CATALOGUE</a></li>
-            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> CART <span id="cart-count">0</span></a></li>
+            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> CART <span id="cart-count">0</span></a>
+            </li>
         </ul>
     </nav>
 
@@ -42,21 +46,24 @@
                 <tbody>
                     <tr>
                         <td>1</td>
-                        <td><img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSXOJdO7mcKD007f-j7Q_nof57ypsY8-fLGMoF0exhoW6prn4ECdDc71Kqfwa1q2DKL6PGzfzCqw39KbApumJkrCRDpBF-S9b3iYefk2TX6" alt="Fundamentals of Electric Circuits" class="catalogue-book-img"></td>
+                        <td><img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSXOJdO7mcKD007f-j7Q_nof57ypsY8-fLGMoF0exhoW6prn4ECdDc71Kqfwa1q2DKL6PGzfzCqw39KbApumJkrCRDpBF-S9b3iYefk2TX6"
+                                alt="Fundamentals of Electric Circuits" class="catalogue-book-img"></td>
                         <td>Fundamentals of Electric Circuits</td>
                         <td>₹1,850</td>
                         <td><button class="btn">Add to Cart</button></td>
                     </tr>
                     <tr>
                         <td>2</td>
-                        <td><img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSAvD4aQkRSNxfXGYuuJUgZcauzzvCkgtZZRWcIBZazyJ3wVajmUFuTHDu309pYn6Ogg1Uk4VmgpuHGtXNBAklv2xvlrTegxZllQzS9HXWXxr_EgZIqm9GH" alt="Electrical Machinery" class="catalogue-book-img"></td>
+                        <td><img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSAvD4aQkRSNxfXGYuuJUgZcauzzvCkgtZZRWcIBZazyJ3wVajmUFuTHDu309pYn6Ogg1Uk4VmgpuHGtXNBAklv2xvlrTegxZllQzS9HXWXxr_EgZIqm9GH"
+                                alt="Electrical Machinery" class="catalogue-book-img"></td>
                         <td>Electrical Machinery</td>
                         <td>₹950</td>
                         <td><button class="btn">Add to Cart</button></td>
                     </tr>
                     <tr>
                         <td>3</td>
-                        <td><img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQXKfvDGP4iH6-2efvXaK4m50JFBN3q24iBMoiiodp6KGisdzy8pg3MV9JY0GZBhW0CWfM2rAuMT9rGmdgTGUFiOAmE2o5ECiB0QWUMoISqeEiffscV5TO2" alt="Power System Engineering" class="catalogue-book-img"></td>
+                        <td><img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQXKfvDGP4iH6-2efvXaK4m50JFBN3q24iBMoiiodp6KGisdzy8pg3MV9JY0GZBhW0CWfM2rAuMT9rGmdgTGUFiOAmE2o5ECiB0QWUMoISqeEiffscV5TO2"
+                                alt="Power System Engineering" class="catalogue-book-img"></td>
                         <td>Power System Engineering</td>
                         <td>₹1,350</td>
                         <td><button class="btn">Add to Cart</button></td>
@@ -86,7 +93,7 @@
                 button.addEventListener('click', (event) => {
                     const tableRow = event.target.closest('tr');
                     const book = {
-                        image: tableRow.querySelector('.catalogue-book-img').src,   
+                        image: tableRow.querySelector('.catalogue-book-img').src,
                         name: tableRow.children[2].textContent,
                         price: tableRow.children[3].textContent
                     };
@@ -103,5 +110,7 @@
             updateCartCounter(); // Initial count on page load
         });
     </script>
+    <script src="auth_ui.js"></script>
 </body>
+
 </html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +8,11 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
     <header>
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiZi7LawGUErrBGppFEVYONMln6EGyaOBBVw&s" alt="Book Store Logo" class="logo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiZi7LawGUErrBGppFEVYONMln6EGyaOBBVw&s"
+            alt="Book Store Logo" class="logo">
         <div class="title-container">
             <h1>DRONACHARYA GROUP OF INSTITUTION</h1>
             <span class="header-subtitle">BY MAYANK SINHA</span>
@@ -29,7 +32,7 @@
     <div class="registration-container">
         <form class="registration-form">
             <h2>Create Account</h2>
-            
+
             <label for="fullname">Full Name<span class="required-star">*</span></label>
             <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
             <div class="error-message"></div>
@@ -37,11 +40,11 @@
             <label for="email">Email<span class="required-star">*</span></label>
             <input type="email" id="email" name="email" placeholder="e.g., yourname@example.com" required>
             <div class="error-message"></div>
-            
+
             <label for="username">Username<span class="required-star">*</span></label>
             <input type="text" id="username" name="username" placeholder="Choose a unique username" required>
             <div class="error-message"></div>
-            
+
             <label for="password">Password<span class="required-star">*</span></label>
             <div class="password-wrapper">
                 <input type="password" id="password" name="password" placeholder="8+ characters" required>
@@ -68,7 +71,7 @@
             <label for="mobile">Mobile Number<span class="required-star">*</span></label>
             <input type="tel" id="mobile" name="mobile" placeholder="Enter your 10-digit mobile number" required>
             <div class="error-message"></div>
-            
+
             <button type="submit" class="btn">Register</button>
             <p class="login-link">Already registered? <a href="login.html">Login</a></p>
         </form>
@@ -151,7 +154,7 @@
                 if (password.value.trim() === '') { showError(password, 'Password is required'); isValid = false; } else if (password.value.length < 8) { showError(password, 'Password must be at least 8 characters'); isValid = false; } else { showSuccess(password); }
                 if (address.value.trim() === '') { showError(address, 'Address is required'); isValid = false; } else { showSuccess(address); }
                 if (mobile.value.trim() === '') { showError(mobile, 'Mobile number is required'); isValid = false; } else if (!/^\d{10}$/.test(mobile.value)) { showError(mobile, 'Mobile number must be 10 digits'); isValid = false; } else { showSuccess(mobile); }
-                
+
                 const genderChecked = document.querySelector('input[name="gender"]:checked');
                 const genderError = genderContainer.nextElementSibling;
                 if (!genderChecked) {
@@ -164,11 +167,41 @@
                 return isValid;
             };
 
-            form.addEventListener('submit', (e) => {
+            form.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 if (validateForm()) {
-                    alert('Registration successful! You can now log in.');
-                    window.location.href = 'login.html'; // Redirect to login page
+                    const formData = {
+                        fullname: fullname.value,
+                        email: email.value,
+                        username: username.value,
+                        password: password.value,
+                        gender: document.querySelector('input[name="gender"]:checked').value,
+                        address: address.value,
+                        mobile: mobile.value
+                    };
+
+                    try {
+                        // TODO: Replace YOUR-BACKEND-URL with your live Render backend URL
+                        const response = await fetch('https://YOUR-BACKEND-URL.onrender.com/api/register', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(formData)
+                        });
+
+                        const data = await response.json();
+
+                        if (response.ok) {
+                            alert('Registration successful! You can now log in.');
+                            window.location.href = 'login.html';
+                        } else {
+                            alert(data.message || 'Registration failed');
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('Registration failed: ' + error.message + '. Ensure the server is running on port 5000.');
+                    }
                 }
             });
 
@@ -188,12 +221,14 @@
                 // toggle the type attribute
                 const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
                 password.setAttribute('type', type);
-                
+
                 // toggle the icon
                 this.classList.toggle('fa-eye');
                 this.classList.toggle('fa-eye-slash');
             });
         });
     </script>
+    <script src="auth_ui.js"></script>
 </body>
+
 </html>
